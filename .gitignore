@@ -1,3 +1,7 @@
 .claude/timelog-summary.jsonl
 .claude/timelog.jsonl
 .scratch/
+node_modules/
+dist/
+*.tsbuildinfo
+.wrangler/

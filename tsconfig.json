@@ -1,0 +1,4 @@
+{
+  "files": [],
+  "references": [{ "path": "./client" }, { "path": "./worker" }, { "path": "./shared" }]
+}
