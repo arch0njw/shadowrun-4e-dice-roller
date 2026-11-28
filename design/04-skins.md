@@ -4,7 +4,7 @@ Status: draft. Depends on: 03. Used by: 07 (spectators render the roller's skin)
 
 ## Goal
 
-Replace the hard-coded dice look with a data-driven skin system, ship five skins, and let each user pick one. This story is almost entirely client work. Two of the five launch skins already exist as a hardcoded dropdown (see [00-current-state.md](00-current-state.md)): `chummer` matches `shadowrun-black`'s palette and `adept` matches `slate-signal`'s. This story's real new work is making the skin system data-driven (JSON + `/api/skins` + per-user persistence) and designing the remaining three skins (`cobalt-gold`, `smoke-white`, `classic-pips`) - not re-deriving the first two palettes from scratch.
+Replace the hard-coded dice look with a data-driven skin system, ship five skins, and let each user pick one. This story is almost entirely client work. Two of the five launch skins already exist as a hardcoded dropdown in `js/app.js` (the `SKINS` object): `chummer` matches `shadowrun-black`'s palette and `adept` matches `slate-signal`'s. This story's real new work is making the skin system data-driven (JSON + `/api/skins` + per-user persistence) and designing the remaining three skins (`cobalt-gold`, `smoke-white`, `classic-pips`) - not re-deriving the first two palettes from scratch.
 
 ## Differences from the AWS 04
 
