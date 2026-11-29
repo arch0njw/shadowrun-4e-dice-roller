@@ -1,7 +1,13 @@
 node_modules
 **/dist
+
+# The shipped single-file app, predating this config.
 css/
 js/
 Shadowrun-4e-Dice-Roller.html
 index.html
+
+# Markdown follows the repo's one-line-per-paragraph convention
+# (CONTRIBUTING.md); excluding the file type is a safeguard against a
+# future formatter run quietly restructuring that.
 **/*.md

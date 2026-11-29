@@ -1,22 +1,23 @@
 import type { Env } from './env';
 
 /**
- * A simple echo room that demonstrates the use of Durable Objects with WebSockets.
- *
- * @remarks This is a stand-in that proves hibernatable WebSockets work on the
- * free plan, before the real room protocol is implemented on top of this class.
- * Durable Objects bill only while actively handling a message, so a hibernating
- * room's active duration drops to zero between messages.
-
+ * A simple echo room that demonstrates hibernatable WebSockets on Durable
+ * Objects' free plan. Durable Objects bill only while actively handling a
+ * message, so a hibernating room's active duration drops to zero between
+ * messages.
  */
 export class TeamRoom implements DurableObject {
   constructor(
     private readonly ctx: DurableObjectState,
     private readonly env: Env,
   ) {
-    // 20s client ping keeps the socket open; this auto-responds with pong
-    // without waking the object, so idle rooms still hibernate.
-    this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
+    /*
+     * Answers a client's `ping` keepalive with `pong` without waking the
+     * object, so an idle room still hibernates between messages.
+     */
+    this.ctx.setWebSocketAutoResponse(
+      new WebSocketRequestResponsePair('ping', 'pong'),
+    );
   }
 
   fetch(request: Request): Response {

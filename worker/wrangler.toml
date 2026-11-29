@@ -9,11 +9,16 @@ binding = "ASSETS"
 tag = "v1"
 new_sqlite_classes = ["TeamRoom"]
 
+# No-env fallback for a bare `wrangler dev`/`deploy` (no `--env`). It has no
+# D1 binding, so /api/health reports `db: false` there — real deploys
+# always pass `--env dev` or `--env production`, which redeclare this
+# binding below: wrangler doesn't let a named environment inherit
+# top-level bindings, so each one repeats what it needs.
 [[durable_objects.bindings]]
 name = "TEAM_ROOM"
 class_name = "TeamRoom"
 
-# `wrangler d1 migrations apply` reads this path relative to this file.
+# `migrations_dir` is read relative to this file, not the shell's cwd.
 [[env.dev.d1_databases]]
 binding = "DB"
 database_name = "shadowrun-4e-dice-dev"
