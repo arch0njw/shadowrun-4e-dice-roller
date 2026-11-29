@@ -27,6 +27,18 @@
   - Bad: "This is a later step; this slice proves the shape first."
   - Good: "This adds rate limiting so a single client can't exhaust the
     login endpoint."
+- Don't itemize the diff's own sub-changes once the why is stated — one
+  sentence naming the action is enough; the diff shows the specifics.
+  - Bad: "Converts existing comments to match: JSDoc on documented
+    functions, block-style multi-line comments, and removal of
+    design-doc citations and future-looking narration."
+  - Good: "Updates existing comments to match new style settings."
+- State a claim at the scope it's actually true at. Don't narrow a
+  reference to a whole section or system into a specific-sounding
+  subset.
+  - Bad: "...with house-rule overrides for comment formatting and
+    content" (the overrides cover more than comments)
+  - Good: "...with house-rule overrides section"
 - State reasons positively where possible — what something does, not what
   it doesn't do yet. A negative/non-goal framing is fine only when no
   positive phrasing sets the same necessary boundary.
@@ -65,3 +77,75 @@
 
 - Issue/PR references go as footer lines at the bottom of the body, not
   woven into prose or the subject (e.g. `Resolves: #123`).
+
+## PR description guidance
+
+Title and Summary follow the same Format and Framing rules as commit
+messages (imperative, no story/ticket label). One difference: a PR
+description may link the governing design/spec doc as supporting context
+— unlike a commit message, a PR has a reviewer who benefits from it —
+but the link supplements a real explanation, never replaces one.
+
+### Structure
+
+- **Summary** — what changed and why. Same content rules as a commit
+  body: no narration of sequencing, no negatives without a real boundary,
+  no restating what the diff already shows.
+- **How** (optional) — an abstract thread tying the changes together,
+  only when the PR has enough discrete pieces that a reviewer needs help
+  seeing how they relate (e.g. an i18n refactor touching many files for
+  one reason). Omit for PRs small enough to read without one.
+- **Out of scope** (optional) — boundaries the reviewer needs so they
+  don't flag deliberately-deferred work as a defect.
+- **Test plan** — how the change was verified.
+- **Screenshots / demo** (optional) — only for a visible UI change.
+- **Impact** (optional) — only the dimensions that actually matter for
+  this change (UX, performance, security, maintainability). Omit the
+  whole section if nothing is substantial; never fill an irrelevant
+  dimension with "N/A."
+- **Other notes** (optional) — anything else specific to *this PR* that
+  helps the reviewer. Not a dumping ground: an idea unrelated to this PR
+  belongs in the project's own notes file, not here.
+
+### Tone
+
+Bullet-structured, at-a-glance — not prose paragraphs.
+
+### Formatting
+
+Don't hard-wrap lines at a fixed width. GitHub renders a single newline
+as a real line break, not a soft space, so a manual wrap only looks right
+at the exact width it was wrapped for — on any other viewport it breaks
+mid-sentence. Write each bullet or paragraph as one unwrapped line and
+let the renderer reflow it.
+
+## Code style
+
+Base: [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html).
+
+### House rules (overrides and additions)
+
+- **Multi-line comments use a `/* */` block, not stacked `//` lines** —
+  the opposite of the base guide's own preference. Open `/*` on its own
+  line, prefix each content line with ` * `, close with `*/` on its own
+  line.
+  - Bad:
+    ```
+    // First line.
+    // Second line.
+    ```
+  - Good:
+    ```
+    /*
+     * First line.
+     * Second line.
+     */
+    ```
+  Enforced by ESLint's `multiline-comment-style: starred-block`.
+- **No narrated history in comments.** A comment states the current non-obvious fact
+  only — what something is and why it exists now. Not how it got that way, not a past
+  bug or version bump that caused it, not an investigation trail. A bare
+  "Placeholder for X" is fine; a thesis on future plans is not.
+- **No pointers to project documentation unless explicitly requested.**
+  A code comment is self-contained. It doesn't cite `design/*.md` or any
+  other doc as the explanation — state the fact itself.

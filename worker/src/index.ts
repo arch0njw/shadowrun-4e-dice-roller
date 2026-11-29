@@ -17,6 +17,10 @@ async function handleHealth(env: Env): Promise<Response> {
   return jsonResponse({ ok: true, version: VERSION, db });
 }
 
+/**
+ * Routes a WebSocket upgrade to the TeamRoom Durable Object, using one
+ * fixed room name: every caller currently lands in the same Durable Object.
+ */
 function handleWsEcho(request: Request, env: Env): Promise<Response> {
   const id = env.TEAM_ROOM.idFromName('echo-spike');
   const room = env.TEAM_ROOM.get(id);
@@ -31,6 +35,11 @@ export default {
       return withSecurityHeaders(await handleHealth(env));
     }
     if (url.pathname === '/ws-echo') {
+      /*
+       * Not wrapped in withSecurityHeaders: rebuilding a Response via its
+       * constructor drops the `webSocket` pairing a 101 upgrade needs, so
+       * this response must reach the caller unmodified.
+       */
       return await handleWsEcho(request, env);
     }
     if (url.pathname.startsWith('/api/')) {
