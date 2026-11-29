@@ -27,6 +27,18 @@
   - Bad: "This is a later step; this slice proves the shape first."
   - Good: "This adds rate limiting so a single client can't exhaust the
     login endpoint."
+- Don't itemize the diff's own sub-changes once the why is stated — one
+  sentence naming the action is enough; the diff shows the specifics.
+  - Bad: "Converts existing comments to match: JSDoc on documented
+    functions, block-style multi-line comments, and removal of
+    design-doc citations and future-looking narration."
+  - Good: "Updates existing comments to match new style settings."
+- State a claim at the scope it's actually true at. Don't narrow a
+  reference to a whole section or system into a specific-sounding
+  subset.
+  - Bad: "...with house-rule overrides for comment formatting and
+    content" (the overrides cover more than comments)
+  - Good: "...with house-rule overrides section"
 - State reasons positively where possible — what something does, not what
   it doesn't do yet. A negative/non-goal framing is fine only when no
   positive phrasing sets the same necessary boundary.
